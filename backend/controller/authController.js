@@ -29,7 +29,7 @@ exports.registerUser = async (req, res) => {
         }
     }
     catch(error){
-        res.status(500).json({message: "server error"});
+        res.status(500).json({message: "server error", error: error.message});
     }
 };
 
