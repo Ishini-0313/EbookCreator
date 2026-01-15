@@ -4,6 +4,8 @@ const cors = require("cors");
 const path= require("path");
 const connectDB = require("./config/db");
 
+const authRoutes = require("./routes/authRoute");
+
 const app = express();
 
 //middleware to handle cors
@@ -24,6 +26,11 @@ app.use(express.json());
 
 //static folder for upload
 app.use("./backend/uploads", express.static(path.join(__dirname, "uploads")));
+
+//routes here
+app.use("/api/auth", authRoutes);
+
+
 
 //start server
 const PORT = process.env.PORT || 5000;
