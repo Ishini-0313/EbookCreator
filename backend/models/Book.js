@@ -1,0 +1,55 @@
+const mongoose = require("mongoose");
+
+const chapterShcema = new mongoose.Schema(
+    {
+        title: {
+            type: String,
+            required: true
+        },
+        description: {
+            type: String,
+            default: ""
+        },
+        content: {
+            type: String,
+            default: ""
+        }
+    }
+);
+
+const bookSchema =new mongoose.Schema(
+    {
+        userId: {
+            type: mongoose.Schema.Types.ObjectId,
+            required: true,
+            ref: "User"
+        },
+        title: {
+            type: String,
+            required: true
+        },
+        subtitle: {
+            type: String,
+            default: ""
+        },
+        author: {
+            type: String,
+            required: true
+        },
+        coverImage: {
+            type: String,
+            default: ""
+        },
+        chapters: [chapterShcema],
+        status: {
+            type: String,
+            enum: ["published", "draft"],
+            default: "draft"
+        }
+    },
+    {
+        timestamps: true
+    }
+);
+
+module.exports = mongoose.model("Book", bookSchema);
