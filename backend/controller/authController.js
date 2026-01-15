@@ -74,9 +74,20 @@ exports.getProfile = async (req, res) => {
 
 exports.updateUserProfile = async (req, res) => {
     try{
+        const user = await User.findById(req.user.id);
 
+        if(user){
+            user.name = req.body.name || user.name;
+            const updatedUser = await user.save();
+            res.json({
+                _id: updatedUser._id,
+                name: updatedUser.name
+            });
+        }else{
+            res.status(404).json({message: "user not found"});
+        }
     }
     catch(error){
-        res.status(500).json({message: "server error"});
+        res.status(500).json({message: "server error", error: error.message});
     }
 }
