@@ -77,7 +77,44 @@ const generateOutline = async(req,res)=>{
 //generate contenct for a chapter
 const generateChapterContent = async (req,res)=>{
     try{
+        const {chapterTitle, chapterDescription, style} = req.body;
 
+        if(!chapterTitle){
+            return res.status(400).json({message: "Plaese provide  a chapter title"});
+        }
+
+        const prompt = `
+            You are an expert writer specializing in ${style} content. Write a complete chapter for a book with the following specifications:
+
+            Chapter title: "${chapterTitle}"
+            ${chapterDescription? `Chapter description: ${chapterDescription}`: ""}
+            Writing style: ${style}
+            Target length: Comprehensive and detailed(aim for 1500-2500 words)
+
+            Requirements:
+            1. Write in a ${style.toLowerCase()} tone throughout the chapter
+            2. Structure the content with clear sections and smooth transitions
+            3. Include relevant examples, explanations, or enecdots as appropriate for the style
+            4. Ensure the content flows logically from introduction to conclusion
+            5. Make the content engaging and valuable to readers
+            ${chapterDescription? '6. Cover all points mentioned in the chapter description': "" }
+
+            Format guidelines:
+            - start with a compelling opening paragraph
+            - Use claer paragraph breaks for readability
+            - Include subheadings if appropriate for the content length
+            - End with a strong conclusion or transition to the next chapter
+            - write in plain text without markdown formatting
+
+            Begin writing the chapter content now:
+        `;
+
+        const response = await ai.models.generateContent({
+            model:"gemini-2.5-flash-lite",
+            contents:prompt
+        });
+
+        res.status(200).json({content: response.text});
     }catch(error){
         console.error("Error generating chapter:",error);
         res.status(500).json({message: "Server error during AI chapter generation"});
